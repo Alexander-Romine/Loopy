@@ -1,0 +1,13 @@
+{
+  "name": "loopy-audio-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lightweight yt-dlp audio proxy for Loopy local IndexedDB caching",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -119,20 +119,36 @@ export const Turntable: React.FC<TurntableProps> = ({
             <span className="w-1.5 h-1.5 rounded-full bg-[#11100f]" />
           </div>
 
-          {/* Real Photorealistic Turntable Tonearm */}
+          {/* Minimalistic Straight Tonearm */}
           <div
             aria-hidden="true"
-            className="absolute right-2 sm:right-3 top-3 w-[74px] sm:w-[86px] pointer-events-none origin-[55%_15%] transition-transform duration-500 ease-out"
+            className="absolute right-3 sm:right-4 top-4 w-12 h-64 sm:h-72 pointer-events-none origin-[26px_22px] transition-transform duration-500 ease-out"
             style={{
               transform: spinning ? 'rotate(20deg)' : 'rotate(-4deg)',
             }}
           >
-            <img
-              src="/tonearm.png"
-              alt=""
-              decoding="async"
-              className="w-full h-auto block select-none"
-            />
+            <svg viewBox="0 0 48 260" className="w-full h-full overflow-visible">
+              {/* Pivot Base */}
+              <circle cx="26" cy="22" r="13" fill="#181614" stroke="#3c3834" strokeWidth="1.5" />
+              <circle cx="26" cy="22" r="4.5" fill="#736d66" />
+              {/* Minimal Counterweight */}
+              <rect x="20" y="3" width="12" height="8" rx="1.5" fill="#2f2c28" stroke="#524d47" strokeWidth="1" />
+              {/* Straight Brushed-Aluminum Tube */}
+              <line
+                x1="26"
+                y1="26"
+                x2="26"
+                y2="206"
+                stroke="#c7c1b7"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+              />
+              {/* Sleek Minimal Headshell */}
+              <g transform="translate(21.5, 202) rotate(20)">
+                <rect x="0" y="0" width="8" height="22" rx="1.5" fill="#1b1917" stroke="#57524c" strokeWidth="1" />
+                <circle cx="4" cy="18.5" r="1.3" fill={spinning ? '#e86b3a' : '#6e6860'} />
+              </g>
+            </svg>
           </div>
         </div>
 

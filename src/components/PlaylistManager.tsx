@@ -36,11 +36,11 @@ export const THEME_OPTIONS: {
   },
   {
     id: 'galaxy',
-    label: 'Deep Space',
+    label: 'Night Sky',
     bg: '/space-galaxy-bg.jpg',
-    accent: '#7c6aff',
-    panelBg: 'rgba(11, 10, 22, 0.82)',
-    swatch: '#7c6aff',
+    accent: '#5b8def',
+    panelBg: 'rgba(10, 14, 24, 0.80)',
+    swatch: '#5b8def',
   },
   {
     id: 'jungle',

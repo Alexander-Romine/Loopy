@@ -143,7 +143,6 @@ export default function App() {
   const handleNextTrack = useCallback(() => {
     if (!tracks.length) return;
     setCurrentTrackIndex((prev) => (prev + 1) % tracks.length);
-    setIsPlaying(true);
     currentTimeRef.current = 0;
   }, [tracks.length]);
 
@@ -151,11 +150,9 @@ export default function App() {
     if (!tracks.length) return;
     if (currentTimeRef.current > 4) {
       setSeekTime(0);
-      setIsPlaying(true);
       return;
     }
     setCurrentTrackIndex((prev) => (prev - 1 + tracks.length) % tracks.length);
-    setIsPlaying(true);
     currentTimeRef.current = 0;
   }, [tracks.length]);
 
@@ -229,7 +226,6 @@ export default function App() {
     const idx = tracks.findIndex((t) => t.id === track.id);
     if (idx !== -1) {
       setCurrentTrackIndex(idx);
-      setIsPlaying(true);
       currentTimeRef.current = 0;
     }
   };

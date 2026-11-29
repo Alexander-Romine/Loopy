@@ -46,6 +46,11 @@ export const YouTubePlayer: React.FC<YouTubePlayerProps> = ({
   const [isApiReady, setIsApiReady] = useState(false);
   const [hasPlaybackError, setHasPlaybackError] = useState<string | null>(null);
   const intervalRef = useRef<number | null>(null);
+  const isPlayingRef = useRef(isPlaying);
+
+  useEffect(() => {
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
 
   useEffect(() => {
     loopModeRef.current = loopMode;
@@ -128,7 +133,7 @@ export const YouTubePlayer: React.FC<YouTubePlayerProps> = ({
         width: '100%',
         videoId: currentTrack.youtubeId,
         playerVars: {
-          autoplay: 1,
+          autoplay: isPlayingRef.current ? 1 : 0,
           controls: 0,
           rel: 0,
           modestbranding: 1,
@@ -148,7 +153,7 @@ export const YouTubePlayer: React.FC<YouTubePlayerProps> = ({
               player.setPlaybackQuality('small');
             }
             player.setVolume(isMuted ? 0 : volume);
-            if (isPlaying) {
+            if (isPlayingRef.current) {
               player.playVideo();
             }
           },
@@ -159,10 +164,18 @@ export const YouTubePlayer: React.FC<YouTubePlayerProps> = ({
     } else if (currentVideoIdRef.current !== currentTrack.youtubeId) {
       currentVideoIdRef.current = currentTrack.youtubeId;
       setHasPlaybackError(null);
-      if (typeof playerRef.current.loadVideoById === 'function') {
-        playerRef.current.loadVideoById({
+      const startSeconds = resumeSeconds > 0 ? Math.floor(resumeSeconds) : 0;
+      if (isPlayingRef.current) {
+        if (typeof playerRef.current.loadVideoById === 'function') {
+          playerRef.current.loadVideoById({
+            videoId: currentTrack.youtubeId,
+            startSeconds,
+          });
+        }
+      } else if (typeof playerRef.current.cueVideoById === 'function') {
+        playerRef.current.cueVideoById({
           videoId: currentTrack.youtubeId,
-          startSeconds: resumeSeconds > 0 ? Math.floor(resumeSeconds) : 0,
+          startSeconds,
         });
       }
     }

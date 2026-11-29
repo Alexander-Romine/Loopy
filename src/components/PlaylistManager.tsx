@@ -201,18 +201,13 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
 
       {/* 2. Now Playing & Frosted Transport */}
       <div className="rounded-xl bg-white/[0.08] border border-white/15 p-3.5 mb-4 space-y-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]">
-        <div className="flex items-baseline justify-between gap-2">
-          <div className="min-w-0">
-            <h2 className="font-[var(--font-display)] text-sm font-bold text-white truncate">
-              {currentTrack?.title || 'Drop a YouTube link to spin'}
-            </h2>
-            <p className="text-[11px] font-mono text-white/60 truncate">
-              {currentTrack?.artist || 'Audio-only turntable'}
-            </p>
-          </div>
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="font-[var(--font-display)] text-sm font-bold text-white truncate min-w-0">
+            {currentTrack?.title || 'Ready'}
+          </h2>
           <div
             ref={timeTextRef}
-            className="font-mono text-[11px] text-white/80 tabular-nums shrink-0"
+            className="font-mono text-[11px] text-white/75 tabular-nums shrink-0"
           >
             00:00 / --:--
           </div>
@@ -285,29 +280,23 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
             <button
               type="button"
               onClick={onToggleLoop}
-              className={`px-2.5 py-2 rounded-lg border font-mono text-[10px] font-bold flex items-center gap-1 transition-colors ${
+              className={`p-2 rounded-lg border transition-colors ${
                 loopMode === 'single'
                   ? 'bg-white/20 text-white border-white/35'
                   : 'bg-white/10 text-white/70 border-white/15 hover:text-white'
               }`}
-              title={loopMode === 'single' ? 'Loop: 1 Side' : 'Loop: All'}
+              title={loopMode === 'single' ? 'Loop: Single Track' : 'Loop: All Tracks'}
               aria-label="Toggle loop mode"
             >
               {loopMode === 'single' ? (
-                <>
-                  <Repeat1 className="w-3.5 h-3.5" />
-                  <span>1</span>
-                </>
+                <Repeat1 className="w-3.5 h-3.5" />
               ) : (
-                <>
-                  <Repeat className="w-3.5 h-3.5" />
-                  <span>ALL</span>
-                </>
+                <Repeat className="w-3.5 h-3.5" />
               )}
             </button>
           </div>
 
-          <div className="flex items-center gap-1.5 bg-black/25 border border-white/15 rounded-lg px-2.5 py-1.5">
+          <div className="flex items-center gap-2 bg-black/25 border border-white/15 rounded-lg px-2.5 py-1.5">
             <button
               type="button"
               onClick={onToggleMute}
@@ -331,11 +320,8 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
               onChange={(e) => onVolumeChange(Number(e.target.value))}
               aria-label="Volume"
               style={{ accentColor: activeTheme.accent }}
-              className="w-16 h-1.5 bg-white/20 rounded-full appearance-none cursor-pointer"
+              className="w-20 h-1.5 bg-white/20 rounded-full appearance-none cursor-pointer"
             />
-            <span className="text-[10px] font-mono text-white/70 w-7 text-right tabular-nums">
-              {isMuted ? '0%' : `${volume}%`}
-            </span>
           </div>
         </div>
       </div>
@@ -373,17 +359,13 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
       </div>
 
       {/* 4. Track List */}
-      <div className="space-y-2 overflow-y-auto flex-1 pr-1 max-h-[280px]">
+      <div className="space-y-2 overflow-y-auto flex-1 pr-1 max-h-[320px]">
         {tracks.length === 0 ? (
-          <div className="py-10 px-4 text-center bg-black/20 rounded-xl border border-dashed border-white/20">
-            <Disc3 className="w-6 h-6 text-white/50 mx-auto mb-2" />
-            <p className="text-xs font-semibold text-white/90">Crate is empty</p>
-            <p className="text-[11px] font-mono text-white/55 mt-0.5">
-              Paste a YouTube link above to press a vinyl.
-            </p>
+          <div className="py-14 px-4 flex items-center justify-center bg-black/20 rounded-xl border border-dashed border-white/15">
+            <Disc3 className="w-6 h-6 text-white/35" />
           </div>
         ) : (
-          tracks.map((track, idx) => {
+          tracks.map((track) => {
             const isCurrent = track.id === currentTrack?.id;
 
             return (
@@ -395,10 +377,6 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
                     : 'bg-white/[0.06] hover:bg-white/[0.12] border-white/10'
                 }`}
               >
-                <span className="font-mono text-[10px] text-white/50 w-4 text-center shrink-0 tabular-nums">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-
                 <button
                   type="button"
                   onClick={() => onSelectTrack(track)}
@@ -423,9 +401,6 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
                   <h3 className="text-xs font-semibold truncate text-white">
                     {track.title}
                   </h3>
-                  <p className="text-[10px] font-mono text-white/60 truncate">
-                    {isCurrent && isPlaying ? 'NOW SPINNING' : track.artist}
-                  </p>
                 </button>
 
                 <div className="flex items-center gap-0.5 shrink-0 opacity-75 group-hover:opacity-100">
@@ -444,8 +419,8 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
                     type="button"
                     onClick={() => onDeleteTrack(track.id)}
                     className="p-1.5 text-white/60 hover:text-rose-300 transition-colors"
-                    title="Remove from crate"
-                    aria-label="Remove from crate"
+                    title="Remove from playlist"
+                    aria-label="Remove from playlist"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -454,14 +429,6 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
             );
           })
         )}
-      </div>
-
-      {/* 5. Keyboard Shortcuts */}
-      <div className="mt-3 pt-2.5 border-t border-white/15 flex items-center justify-between text-[10px] font-mono text-white/55">
-        <span>SPACE · PLAY</span>
-        <span>L · LOOP</span>
-        <span>M · MUTE</span>
-        <span>←/→ · SKIP</span>
       </div>
     </aside>
   );

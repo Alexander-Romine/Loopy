@@ -63,6 +63,7 @@ export const YouTubePlayer: React.FC<YouTubePlayerProps> = ({
   }, [onTrackEnded, onPlayStateChange, onTimeUpdate]);
 
   useEffect(() => {
+    if (!currentTrack?.youtubeId) return;
     if (window.YT && window.YT.Player) {
       setIsApiReady(true);
       return;
@@ -82,7 +83,7 @@ export const YouTubePlayer: React.FC<YouTubePlayerProps> = ({
       if (previousReady) previousReady();
       setIsApiReady(true);
     };
-  }, []);
+  }, [currentTrack?.youtubeId]);
 
   const handleStateChange = useCallback((event: any) => {
     const state = event.data;
@@ -234,10 +235,9 @@ export const YouTubePlayer: React.FC<YouTubePlayerProps> = ({
           if (rounded !== lastSecondRef.current) {
             lastSecondRef.current = rounded;
             onTimeUpdateRef.current(current, dur);
-          }
-
-          if (currentVideoIdRef.current && current > 2) {
-            saveProgress(currentVideoIdRef.current, current);
+            if (currentVideoIdRef.current && rounded > 2 && rounded % 5 === 0) {
+              saveProgress(currentVideoIdRef.current, rounded);
+            }
           }
         } catch {
           // ignore
@@ -277,32 +277,25 @@ export const YouTubePlayer: React.FC<YouTubePlayerProps> = ({
     };
   }, [isPlaying]);
 
-  useEffect(() => {
-    if (!currentTrack || !currentTrack.youtubeId) {
-      if (playerRef.current && typeof playerRef.current.destroy === 'function') {
-        try {
-          playerRef.current.destroy();
-        } catch {
-          // ignore
-        }
-        playerRef.current = null;
-        currentVideoIdRef.current = null;
+  const destroyPlayer = useCallback(() => {
+    if (playerRef.current && typeof playerRef.current.destroy === 'function') {
+      try {
+        playerRef.current.destroy();
+      } catch {
+        // ignore
       }
+      playerRef.current = null;
+      currentVideoIdRef.current = null;
     }
-  }, [currentTrack?.youtubeId]);
+  }, []);
 
   useEffect(() => {
-    return () => {
-      if (playerRef.current && typeof playerRef.current.destroy === 'function') {
-        try {
-          playerRef.current.destroy();
-        } catch {
-          // ignore
-        }
-        playerRef.current = null;
-      }
-    };
-  }, []);
+    if (!currentTrack || !currentTrack.youtubeId) {
+      destroyPlayer();
+    }
+  }, [currentTrack?.youtubeId, destroyPlayer]);
+
+  useEffect(() => destroyPlayer, [destroyPlayer]);
 
   if (!currentTrack || !currentTrack.youtubeId) {
     return null;

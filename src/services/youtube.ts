@@ -1,5 +1,3 @@
-import { LofiTrack } from '../types/lofi';
-
 /**
  * Extracts an 11-character YouTube video ID from various URL formats.
  */
@@ -23,9 +21,6 @@ export function getYouTubeThumbnail(videoId: string): string {
   if (!videoId) return '';
   return `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`;
 }
-
-// Default empty playlist - users add their own links
-export const INITIAL_TRACKS: LofiTrack[] = [];
 
 // Persistence helpers for video playback position
 export function getSavedProgress(youtubeId: string): number {

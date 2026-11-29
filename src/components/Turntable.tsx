@@ -5,13 +5,17 @@ import { LofiTrack } from '../types/lofi';
 interface TurntableProps {
   currentTrack: LofiTrack | null;
   isPlaying: boolean;
+  isMuted: boolean;
   onTogglePlay: () => void;
+  onToggleMute: () => void;
 }
 
 export const Turntable: React.FC<TurntableProps> = ({
   currentTrack,
   isPlaying,
+  isMuted,
   onTogglePlay,
+  onToggleMute,
 }) => {
   const hasTrack = Boolean(currentTrack && currentTrack.youtubeId);
   const spinning = hasTrack && isPlaying;
@@ -21,20 +25,13 @@ export const Turntable: React.FC<TurntableProps> = ({
       aria-label="Walnut Turntable"
       className="relative flex flex-col items-center justify-center w-full h-full py-2 select-none"
     >
-      {/* Open Hinged Acrylic Dust Cover with Brushed-Steel Spring Hinges */}
+      {/* Open Hinged Acrylic Dust Cover with Brushed-Steel Hinges */}
       <div
         aria-hidden="true"
         className="w-[min(540px,90vw)] h-8 rounded-t-lg border border-b-0 border-white/20 bg-gradient-to-b from-white/[0.12] to-white/[0.03] flex items-end justify-between px-10 pb-0.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]"
       >
-        {[0, 1].map((i) => (
-          <div
-            key={i}
-            className="w-9 h-3 rounded-t-sm bg-gradient-to-b from-[#4c4844] via-[#2c2926] to-[#1a1816] border border-[#0e0d0c] flex items-center justify-around px-1"
-          >
-            <span className="w-1 h-1 rounded-full bg-[#8d867e]" />
-            <span className="w-1 h-1 rounded-full bg-[#8d867e]" />
-          </div>
-        ))}
+        <div className="w-9 h-3 rounded-t-sm bg-gradient-to-b from-[#4c4844] via-[#2c2926] to-[#1a1816] border border-[#0e0d0c]" />
+        <div className="w-9 h-3 rounded-t-sm bg-gradient-to-b from-[#4c4844] via-[#2c2926] to-[#1a1816] border border-[#0e0d0c]" />
       </div>
 
       {/* Walnut & Gunmetal Turntable Plinth */}
@@ -99,26 +96,6 @@ export const Turntable: React.FC<TurntableProps> = ({
             </div>
           </div>
 
-          {/* Detailed 45 RPM Machined Aluminum Adapter Puck */}
-          <div
-            aria-hidden="true"
-            className="hidden sm:flex absolute top-4 right-16 w-8 h-8 rounded-full bg-[#141210] border border-[#3a3632] shadow-inner items-center justify-center"
-          >
-            <svg viewBox="0 0 32 32" className="w-6 h-6">
-              <circle cx="16" cy="16" r="13" fill="#2b2825" stroke="#5c564f" strokeWidth="1" />
-              <circle cx="16" cy="16" r="4.5" fill="#11100f" stroke="#5c564f" strokeWidth="0.8" />
-              <path d="M16 3 L18 11.5 M27.5 22.5 L19.8 18.2 M4.5 22.5 L12.2 18.2" stroke="#141210" strokeWidth="2" />
-            </svg>
-          </div>
-
-          {/* Tonearm Rest Post */}
-          <div
-            aria-hidden="true"
-            className="hidden sm:flex absolute right-10 top-36 w-3.5 h-3.5 rounded-full bg-[#2b2825] border border-[#4a4540] items-center justify-center"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#11100f]" />
-          </div>
-
           {/* Minimalistic Straight Tonearm */}
           <div
             aria-hidden="true"
@@ -152,12 +129,24 @@ export const Turntable: React.FC<TurntableProps> = ({
           </div>
         </div>
 
-        {/* Front Walnut Lip with Dark Charcoal Mesh Speaker Grille & Knurled Knob */}
+        {/* Front Walnut Lip with Dark Charcoal Mesh Speaker Grille & Mute Knob */}
         <div className="mt-3 flex items-center justify-between gap-4 px-1">
           <div className="cane-grille flex-1 h-5 rounded-sm border border-[#0b0a09] shadow-[inset_0_2px_5px_rgba(0,0,0,0.85)]" />
-          <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#4f4b46] to-[#171513] border-2 border-[#0c0b0a] shadow flex items-center justify-center shrink-0">
-            <span className="w-0.5 h-2.5 bg-[#b8b1a7] rounded-full -translate-y-0.5" />
-          </div>
+          <button
+            type="button"
+            onClick={onToggleMute}
+            title={isMuted ? 'Unmute' : 'Mute'}
+            aria-label={isMuted ? 'Unmute' : 'Mute'}
+            aria-pressed={isMuted}
+            className="w-6 h-6 rounded-full bg-gradient-to-br from-[#4f4b46] to-[#171513] border-2 border-[#0c0b0a] shadow flex items-center justify-center shrink-0 cursor-pointer hover:brightness-110 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c85a32]"
+            style={{ transform: isMuted ? 'rotate(-45deg)' : 'rotate(0deg)' }}
+          >
+            <span
+              className={`w-0.5 h-2.5 rounded-full -translate-y-0.5 transition-colors ${
+                isMuted ? 'bg-[#e86b3a]' : 'bg-[#b8b1a7]'
+              }`}
+            />
+          </button>
         </div>
       </div>
     </section>

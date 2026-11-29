@@ -7,7 +7,10 @@ import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { LofiTrack, LoopMode, ThemeId } from './types/lofi';
 import { Turntable } from './components/Turntable';
 import { YouTubePlayer } from './components/YouTubePlayer';
+import { LocalAudioPlayer } from './components/LocalAudioPlayer';
 import { PlaylistManager, THEME_OPTIONS } from './components/PlaylistManager';
+import { deleteAudioBlob } from './services/localAudioCache';
+import { clearProgress } from './services/youtube';
 
 export default function App() {
   const [tracks, setTracks] = useState<LofiTrack[]>(() => {
@@ -210,6 +213,11 @@ export default function App() {
   };
 
   const handleDeleteTrack = (id: string) => {
+    const target = tracks.find((t) => t.id === id);
+    if (target?.source === 'local') {
+      deleteAudioBlob(id).catch(() => {});
+      clearProgress(id);
+    }
     setTracks((prev) => {
       const idx = prev.findIndex((t) => t.id === id);
       const updated = prev.filter((t) => t.id !== id);
@@ -294,19 +302,34 @@ export default function App() {
         </>
       )}
 
-      {/* Audio-only YouTube engine stays mounted so playback continues in the background */}
-      <YouTubePlayer
-        currentTrack={currentTrack}
-        isPlaying={isPlaying}
-        loopMode={loopMode}
-        volume={volume}
-        isMuted={isMuted}
-        onTrackEnded={handleTrackEnded}
-        onPlayStateChange={setIsPlaying}
-        onTimeUpdate={handleTimeUpdate}
-        seekTime={seekTime}
-        onSeekHandled={() => setSeekTime(null)}
-      />
+      {/* Mount only the active audio engine: local <audio> (~40-70MB) or YouTube iframe */}
+      {currentTrack?.source === 'local' ? (
+        <LocalAudioPlayer
+          currentTrack={currentTrack}
+          isPlaying={isPlaying}
+          loopMode={loopMode}
+          volume={volume}
+          isMuted={isMuted}
+          onTrackEnded={handleTrackEnded}
+          onPlayStateChange={setIsPlaying}
+          onTimeUpdate={handleTimeUpdate}
+          seekTime={seekTime}
+          onSeekHandled={() => setSeekTime(null)}
+        />
+      ) : (
+        <YouTubePlayer
+          currentTrack={currentTrack}
+          isPlaying={isPlaying}
+          loopMode={loopMode}
+          volume={volume}
+          isMuted={isMuted}
+          onTrackEnded={handleTrackEnded}
+          onPlayStateChange={setIsPlaying}
+          onTimeUpdate={handleTimeUpdate}
+          seekTime={seekTime}
+          onSeekHandled={() => setSeekTime(null)}
+        />
+      )}
     </div>
   );
 }

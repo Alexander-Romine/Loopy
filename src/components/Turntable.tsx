@@ -17,7 +17,7 @@ export const Turntable: React.FC<TurntableProps> = ({
   onTogglePlay,
   onToggleMute,
 }) => {
-  const hasTrack = Boolean(currentTrack && currentTrack.youtubeId);
+  const hasTrack = Boolean(currentTrack && (currentTrack.youtubeId || currentTrack.source === 'local'));
   const spinning = hasTrack && isPlaying;
 
   return (
@@ -77,7 +77,7 @@ export const Turntable: React.FC<TurntableProps> = ({
 
                 {/* Center Record Label */}
                 <div className="relative w-[33%] h-[33%] rounded-full bg-[#e9e1d3] border-[3px] border-[#cbc0ae] overflow-hidden flex items-center justify-center shadow-[inset_0_1px_4px_rgba(0,0,0,0.35)]">
-                  {hasTrack && currentTrack ? (
+                  {hasTrack && currentTrack && currentTrack.youtubeId ? (
                     <img
                       src={getYouTubeThumbnail(currentTrack.youtubeId)}
                       alt={currentTrack.title}

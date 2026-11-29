@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { LofiTrack, LoopMode, ThemeId } from '../types/lofi';
 import { extractYouTubeId, getYouTubeThumbnail } from '../services/youtube';
+import { saveAudioBlob } from '../services/localAudioCache';
 import {
   Play,
   Pause,
@@ -16,6 +17,7 @@ import {
   ExternalLink,
   AlertCircle,
   Disc3,
+  Upload,
 } from 'lucide-react';
 
 export const THEME_OPTIONS: {
@@ -104,12 +106,14 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
 }) => {
   const [urlInput, setUrlInput] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
 
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const progressFillRef = useRef<HTMLDivElement>(null);
   const timeTextRef = useRef<HTMLDivElement>(null);
   const durationRef = useRef<number>(0);
 
-  const hasTrack = Boolean(currentTrack && currentTrack.youtubeId);
+  const hasTrack = Boolean(currentTrack && (currentTrack.youtubeId || currentTrack.source === 'local'));
   const activeTheme = THEME_OPTIONS.find((t) => t.id === theme) || THEME_OPTIONS[0];
 
   // Direct DOM updates for timecode & progress bar (zero React re-renders during playback)
@@ -155,6 +159,7 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
     const newTrack: LofiTrack = {
       id: `track-${Date.now()}`,
       youtubeId: id,
+      source: 'youtube',
       title: 'YouTube Track',
       artist: 'Vinyl Press',
       addedAt: Date.now(),
@@ -165,11 +170,54 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
     setError(null);
   };
 
+  const handleLocalFiles = async (files: FileList | null) => {
+    if (!files || !files.length) return;
+    setError(null);
+    const list = Array.from(files).filter((f) => f.type.startsWith('audio/') || /\.(mp3|wav|flac|m4a|ogg|aac|webm)$/i.test(f.name));
+    if (!list.length) {
+      setError('Select an audio file (MP3, WAV, FLAC, M4A, OGG).');
+      return;
+    }
+
+    for (let i = 0; i < list.length; i++) {
+      const file = list[i];
+      const id = `local-${Date.now()}-${i}`;
+      try {
+        await saveAudioBlob(id, file);
+        onAddTrack(
+          {
+            id,
+            youtubeId: '',
+            source: 'local',
+            title: file.name.replace(/\.[^/.]+$/, ''),
+            artist: 'Cached Audio',
+            addedAt: Date.now(),
+          },
+          i === 0
+        );
+      } catch {
+        setError('Could not cache audio file locally.');
+      }
+    }
+  };
+
   return (
     <aside
       aria-label="Listening Station Console"
       style={{ backgroundColor: activeTheme.panelBg }}
-      className="relative flex flex-col rounded-2xl border border-white/20 text-[#f7f2ea] p-5 sm:p-6 h-full min-h-[540px] shadow-lg"
+      onDragOver={(e) => {
+        e.preventDefault();
+        if (!isDragging) setIsDragging(true);
+      }}
+      onDragLeave={() => setIsDragging(false)}
+      onDrop={(e) => {
+        e.preventDefault();
+        setIsDragging(false);
+        handleLocalFiles(e.dataTransfer.files);
+      }}
+      className={`relative flex flex-col rounded-2xl border text-[#f7f2ea] p-5 sm:p-6 h-full min-h-[540px] shadow-lg transition-colors ${
+        isDragging ? 'border-white/60' : 'border-white/20'
+      }`}
     >
       {/* 1. Station Header + 3 Discrete Theme Dots */}
       <div className="flex items-center justify-between border-b border-white/15 pb-3 mb-4">
@@ -348,6 +396,27 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
           >
             <Plus className="w-4 h-4 stroke-[2.5]" />
           </button>
+
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="audio/*"
+            multiple
+            className="hidden"
+            onChange={(e) => {
+              handleLocalFiles(e.target.files);
+              e.target.value = '';
+            }}
+          />
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className="flex items-center justify-center w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-white/80 hover:text-white transition-colors shrink-0"
+            title="Cache local audio file"
+            aria-label="Cache local audio file"
+          >
+            <Upload className="w-4 h-4" />
+          </button>
         </form>
 
         {error && (
@@ -380,17 +449,21 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectTrack(track)}
-                  className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 cursor-pointer bg-black/40 border border-white/10"
+                  className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 cursor-pointer bg-black/40 border border-white/10 flex items-center justify-center"
                   aria-label={`Play ${track.title}`}
                 >
-                  <img
-                    src={getYouTubeThumbnail(track.youtubeId)}
-                    alt={track.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover"
-                    referrerPolicy="no-referrer"
-                  />
+                  {track.source === 'local' || !track.youtubeId ? (
+                    <Disc3 className="w-4 h-4 text-white/65" />
+                  ) : (
+                    <img
+                      src={getYouTubeThumbnail(track.youtubeId)}
+                      alt={track.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                      referrerPolicy="no-referrer"
+                    />
+                  )}
                 </button>
 
                 <button
@@ -404,16 +477,18 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
                 </button>
 
                 <div className="flex items-center gap-0.5 shrink-0 opacity-75 group-hover:opacity-100">
-                  <a
-                    href={`https://www.youtube.com/watch?v=${track.youtubeId}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-1.5 text-white/60 hover:text-white transition-colors"
-                    title="Open on YouTube"
-                    aria-label="Open on YouTube"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                  {track.youtubeId && (
+                    <a
+                      href={`https://www.youtube.com/watch?v=${track.youtubeId}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-1.5 text-white/60 hover:text-white transition-colors"
+                      title="Open on YouTube"
+                      aria-label="Open on YouTube"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
 
                   <button
                     type="button"

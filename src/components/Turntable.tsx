@@ -35,11 +35,11 @@ export const Turntable: React.FC<TurntableProps> = ({
       </div>
 
       {/* Walnut & Gunmetal Turntable Plinth */}
-      <div className="relative w-[min(560px,94vw)] rounded-xl walnut-grain border border-[#3a2213] p-4 sm:p-5 shadow-[0_24px_50px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.14)]">
+      <div className="relative w-[min(560px,94vw)] rounded-xl walnut-grain border border-[#3a2213] p-4 sm:p-5 shadow-lg">
         {/* Matte Anodized Charcoal Top Plate */}
-        <div className="relative rounded-lg bg-[#161514] border border-[#2c2926] p-4 sm:p-6 flex items-center justify-center shadow-[inset_0_2px_10px_rgba(0,0,0,0.8)]">
+        <div className="relative rounded-lg bg-[#161514] border border-[#2c2926] p-4 sm:p-6 flex items-center justify-center">
           {/* Machined Aluminum Platter Rim */}
-          <div className="relative w-[min(430px,78vw)] h-[min(430px,78vw)] rounded-full bg-[#0d0c0b] border-[5px] border-[#33302c] shadow-[0_8px_24px_rgba(0,0,0,0.8),inset_0_0_12px_rgba(0,0,0,0.9)] flex items-center justify-center">
+          <div className="relative w-[min(430px,78vw)] h-[min(430px,78vw)] rounded-full bg-[#0d0c0b] border-[5px] border-[#33302c] flex items-center justify-center">
             {/* Subtle Machined Platter Chamfer */}
             <div className="w-[97%] h-[97%] rounded-full border border-white/[0.08] flex items-center justify-center">
               {/* Keep animate-vinyl mounted whenever a track is loaded so pausing freezes the exact angle */}
@@ -60,7 +60,7 @@ export const Turntable: React.FC<TurntableProps> = ({
                 style={{
                   animationPlayState: spinning ? 'running' : 'paused',
                   background:
-                    'repeating-radial-gradient(circle at center, #11100f 0px, #11100f 2px, #1d1b19 3.5px, #0b0a09 5.5px)',
+                    'radial-gradient(circle at center, #0e0d0c 0%, #141311 36%, #1b1917 55%, #100f0e 72%, #191715 88%, #0b0a09 100%)',
                 }}
               >
                 {/* Vinyl Specular Light Reflection */}

@@ -169,7 +169,7 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
     <aside
       aria-label="Listening Station Console"
       style={{ backgroundColor: activeTheme.panelBg }}
-      className="relative flex flex-col rounded-2xl border border-white/20 text-[#f7f2ea] p-5 sm:p-6 h-full min-h-[540px] shadow-[0_18px_40px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.28)]"
+      className="relative flex flex-col rounded-2xl border border-white/20 text-[#f7f2ea] p-5 sm:p-6 h-full min-h-[540px] shadow-lg"
     >
       {/* 1. Station Header + 3 Discrete Theme Dots */}
       <div className="flex items-center justify-between border-b border-white/15 pb-3 mb-4">

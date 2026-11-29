@@ -143,15 +143,18 @@ export const YouTubePlayer: React.FC<YouTubePlayerProps> = ({
           cc_load_policy: 0,
           disablekb: 1,
           fs: 0,
-          vq: 'small',
+          vq: 'tiny',
           start: resumeSeconds > 0 ? Math.floor(resumeSeconds) : 0,
           origin: window.location.origin,
         },
         events: {
           onReady: (e: any) => {
             const player = e.target;
+            if (typeof player.setPlaybackQualityRange === 'function') {
+              player.setPlaybackQualityRange('tiny', 'small');
+            }
             if (typeof player.setPlaybackQuality === 'function') {
-              player.setPlaybackQuality('small');
+              player.setPlaybackQuality('tiny');
             }
             player.setVolume(isMuted ? 0 : volume);
             if (isPlayingRef.current) {

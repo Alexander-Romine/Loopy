@@ -18,10 +18,6 @@ import {
   AlertCircle,
   Disc3,
   Upload,
-  Server,
-  Download,
-  CheckCircle2,
-  Loader2,
 } from 'lucide-react';
 
 export const THEME_OPTIONS: {
@@ -78,11 +74,6 @@ interface ConsolePanelProps {
   onSelectTrack: (track: LofiTrack) => void;
   onDeleteTrack: (id: string) => void;
   onAddTrack: (track: LofiTrack, playImmediately: boolean) => void;
-  proxyUrl: string;
-  onChangeProxyUrl: (url: string) => void;
-  cachingIds: Record<string, boolean>;
-  cacheError: string | null;
-  onCacheTrack: (track: LofiTrack) => void;
 }
 
 const formatTime = (secs: number) => {
@@ -112,21 +103,10 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
   onSelectTrack,
   onDeleteTrack,
   onAddTrack,
-  proxyUrl,
-  onChangeProxyUrl,
-  cachingIds,
-  cacheError,
-  onCacheTrack,
 }) => {
   const [urlInput, setUrlInput] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
-  const [showProxyInput, setShowProxyInput] = useState(false);
-  const [proxyDraft, setProxyDraft] = useState(proxyUrl);
-
-  useEffect(() => {
-    setProxyDraft(proxyUrl);
-  }, [proxyUrl]);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const progressFillRef = useRef<HTMLDivElement>(null);
@@ -244,68 +224,28 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
         <h1 className="font-[var(--font-display)] text-lg font-extrabold tracking-tight text-white leading-none">
           LOOPY
         </h1>
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => setShowProxyInput((prev) => !prev)}
-            title={proxyUrl ? `Audio proxy: ${proxyUrl}` : 'Configure audio proxy URL for YouTube caching'}
-            aria-label="Configure audio proxy URL"
-            className={`p-1 rounded-md transition-colors ${
-              proxyUrl
-                ? 'text-emerald-400 hover:bg-white/10'
-                : 'text-white/55 hover:text-white hover:bg-white/10'
-            }`}
-          >
-            <Server className="w-3.5 h-3.5" />
-          </button>
-          <div className="flex items-center gap-2" role="group" aria-label="Room themes">
-            {THEME_OPTIONS.map((opt) => {
-              const selected = opt.id === theme;
-              return (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => onChangeTheme(opt.id)}
-                  title={opt.label}
-                  aria-label={opt.label}
-                  aria-pressed={selected}
-                  style={{ backgroundColor: opt.swatch }}
-                  className={`w-3 h-3 rounded-full transition-opacity ${
-                    selected
-                      ? 'ring-1 ring-white/85 ring-offset-2 ring-offset-[#1a120d] opacity-100'
-                      : 'opacity-55 hover:opacity-90'
-                  }`}
-                />
-              );
-            })}
-          </div>
+        <div className="flex items-center gap-2" role="group" aria-label="Room themes">
+          {THEME_OPTIONS.map((opt) => {
+            const selected = opt.id === theme;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => onChangeTheme(opt.id)}
+                title={opt.label}
+                aria-label={opt.label}
+                aria-pressed={selected}
+                style={{ backgroundColor: opt.swatch }}
+                className={`w-3 h-3 rounded-full transition-opacity ${
+                  selected
+                    ? 'ring-1 ring-white/85 ring-offset-2 ring-offset-[#1a120d] opacity-100'
+                    : 'opacity-55 hover:opacity-90'
+                }`}
+              />
+            );
+          })}
         </div>
       </div>
-
-      {showProxyInput && (
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            onChangeProxyUrl(proxyDraft.trim());
-            setShowProxyInput(false);
-          }}
-          className="mb-3 flex items-center gap-2"
-        >
-          <input
-            type="url"
-            value={proxyDraft}
-            onChange={(e) => setProxyDraft(e.target.value)}
-            placeholder="https://your-loopy-proxy.up.railway.app"
-            className="flex-1 bg-black/30 border border-white/15 focus:border-white/40 rounded-lg px-2.5 py-1.5 text-[11px] font-mono text-white placeholder-white/40 focus:outline-none"
-          />
-          <button
-            type="submit"
-            className="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-mono text-white transition-colors shrink-0"
-          >
-            Save
-          </button>
-        </form>
-      )}
 
       {/* 2. Now Playing & Frosted Transport */}
       <div className="rounded-xl bg-white/[0.08] border border-white/15 p-3.5 mb-4 space-y-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]">
@@ -479,10 +419,10 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
           </button>
         </form>
 
-        {(error || cacheError) && (
+        {error && (
           <div className="flex items-center gap-1.5 text-[11px] text-rose-300 mt-1.5 font-mono">
             <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-            <span>{error || cacheError}</span>
+            <span>{error}</span>
           </div>
         )}
       </div>
@@ -537,41 +477,6 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
                 </button>
 
                 <div className="flex items-center gap-0.5 shrink-0 opacity-75 group-hover:opacity-100">
-                  {track.source !== 'local' && track.youtubeId && (
-                    track.cached ? (
-                      <span
-                        className="p-1.5 text-emerald-400"
-                        title="Cached locally (plays offline without YouTube iframe)"
-                        aria-label="Cached locally"
-                      >
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                      </span>
-                    ) : cachingIds[track.id] ? (
-                      <span
-                        className="p-1.5 text-white/75"
-                        title="Caching audio locally..."
-                        aria-label="Caching audio locally"
-                      >
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                      </span>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (!proxyUrl.trim()) {
-                            setShowProxyInput(true);
-                          }
-                          onCacheTrack(track);
-                        }}
-                        className="p-1.5 text-white/60 hover:text-white transition-colors"
-                        title="Cache YouTube audio locally"
-                        aria-label="Cache YouTube audio locally"
-                      >
-                        <Download className="w-3.5 h-3.5" />
-                      </button>
-                    )
-                  )}
-
                   {track.youtubeId && (
                     <a
                       href={`https://www.youtube.com/watch?v=${track.youtubeId}`}

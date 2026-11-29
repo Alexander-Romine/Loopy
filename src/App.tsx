@@ -9,12 +9,7 @@ import { Turntable } from './components/Turntable';
 import { YouTubePlayer } from './components/YouTubePlayer';
 import { LocalAudioPlayer } from './components/LocalAudioPlayer';
 import { PlaylistManager, THEME_OPTIONS } from './components/PlaylistManager';
-import {
-  deleteAudioBlob,
-  fetchAndCacheYouTubeAudio,
-  getAudioCacheKey,
-  hasAudioBlob,
-} from './services/localAudioCache';
+import { deleteAudioBlob } from './services/localAudioCache';
 import { clearProgress } from './services/youtube';
 
 export default function App() {
@@ -78,19 +73,6 @@ export default function App() {
   const [isTabHidden, setIsTabHidden] = useState(() =>
     typeof document !== 'undefined' ? document.hidden : false
   );
-  const [proxyUrl, setProxyUrl] = useState<string>(() => {
-    try {
-      return (
-        localStorage.getItem('loopy_audio_proxy_url') ||
-        (import.meta.env.VITE_AUDIO_PROXY_URL as string | undefined) ||
-        ''
-      );
-    } catch {
-      return '';
-    }
-  });
-  const [cachingIds, setCachingIds] = useState<Record<string, boolean>>({});
-  const [cacheError, setCacheError] = useState<string | null>(null);
 
   // Zero-rerender timecode pub-sub
   const currentTimeRef = useRef(0);
@@ -134,50 +116,6 @@ export default function App() {
       // ignore
     }
   }, [tracks]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('loopy_audio_proxy_url', proxyUrl);
-    } catch {
-      // ignore
-    }
-  }, [proxyUrl]);
-
-  // Reconcile cached flags with IndexedDB on startup
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      const checks = await Promise.all(
-        tracks.map(async (t) => {
-          if (t.source === 'local' || !t.youtubeId) return t.cached ?? false;
-          try {
-            return await hasAudioBlob(getAudioCacheKey(t));
-          } catch {
-            return false;
-          }
-        })
-      );
-      if (cancelled) return;
-      setTracks((prev) => {
-        let changed = false;
-        const next = prev.map((t, i) => {
-          if (t.source === 'local' || !t.youtubeId) return t;
-          const shouldBeCached = checks[i] ?? false;
-          if (Boolean(t.cached) !== shouldBeCached) {
-            changed = true;
-            return { ...t, cached: shouldBeCached };
-          }
-          return t;
-        });
-        return changed ? next : prev;
-      });
-    })();
-    return () => {
-      cancelled = true;
-    };
-    // Run once on mount to sync persisted playlist with IndexedDB
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   useEffect(() => {
     const handleVisibility = () => {
@@ -265,77 +203,12 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [handleNextTrack, handlePrevTrack, handleToggleLoop, tracks.length]);
 
-  const handleCacheTrack = useCallback(
-    async (track: LofiTrack) => {
-      if (!track.youtubeId) return;
-      if (!proxyUrl.trim()) {
-        setCacheError('Set your audio proxy URL in the server button first.');
-        return;
-      }
-
-      setCacheError(null);
-      setCachingIds((prev) => ({ ...prev, [track.id]: true }));
-      try {
-        const meta = await fetchAndCacheYouTubeAudio(proxyUrl, track.youtubeId);
-        setTracks((prev) =>
-          prev.map((t) =>
-            t.youtubeId === track.youtubeId
-              ? {
-                  ...t,
-                  cached: true,
-                  title:
-                    t.title === 'YouTube Track' && meta.title ? meta.title : t.title,
-                  artist:
-                    t.artist === 'Vinyl Press' && meta.artist ? meta.artist : t.artist,
-                }
-              : t
-          )
-        );
-      } catch (err) {
-        setCacheError(
-          err instanceof Error ? err.message : 'Failed to cache YouTube audio.'
-        );
-      } finally {
-        setCachingIds((prev) => {
-          const next = { ...prev };
-          delete next[track.id];
-          return next;
-        });
-      }
-    },
-    [proxyUrl]
-  );
-
-  const handleCacheMiss = useCallback((trackId: string) => {
-    setTracks((prev) =>
-      prev.map((t) => (t.id === trackId ? { ...t, cached: false } : t))
-    );
-  }, []);
-
   const handleAddTrack = (newTrack: LofiTrack, playImmediately: boolean) => {
     setTracks((prev) => [newTrack, ...prev]);
     if (playImmediately) {
       setCurrentTrackIndex(0);
       setIsPlaying(true);
       currentTimeRef.current = 0;
-    }
-
-    if (newTrack.source !== 'local' && newTrack.youtubeId) {
-      hasAudioBlob(getAudioCacheKey(newTrack))
-        .then((exists) => {
-          if (exists) {
-            setTracks((prev) =>
-              prev.map((t) => (t.id === newTrack.id ? { ...t, cached: true } : t))
-            );
-          } else if (proxyUrl.trim()) {
-            handleCacheTrack(newTrack);
-          }
-        })
-        .catch(() => {
-          if (proxyUrl.trim()) {
-            handleCacheTrack(newTrack);
-          }
-        });
     }
   };
 
@@ -344,13 +217,6 @@ export default function App() {
     if (target?.source === 'local') {
       deleteAudioBlob(id).catch(() => {});
       clearProgress(id);
-    } else if (target?.youtubeId && target.cached) {
-      const stillUsed = tracks.some(
-        (t) => t.id !== id && t.youtubeId === target.youtubeId
-      );
-      if (!stillUsed) {
-        deleteAudioBlob(getAudioCacheKey(target)).catch(() => {});
-      }
     }
     setTracks((prev) => {
       const idx = prev.findIndex((t) => t.id === id);
@@ -429,14 +295,6 @@ export default function App() {
                   onSelectTrack={handleSelectTrack}
                   onDeleteTrack={handleDeleteTrack}
                   onAddTrack={handleAddTrack}
-                  proxyUrl={proxyUrl}
-                  onChangeProxyUrl={(url) => {
-                    setProxyUrl(url);
-                    setCacheError(null);
-                  }}
-                  cachingIds={cachingIds}
-                  cacheError={cacheError}
-                  onCacheTrack={handleCacheTrack}
                 />
               </div>
             </div>
@@ -444,8 +302,8 @@ export default function App() {
         </>
       )}
 
-      {/* Mount only the active audio engine: local/cached <audio> (~40-70MB) or YouTube iframe */}
-      {currentTrack && (currentTrack.source === 'local' || currentTrack.cached) ? (
+      {/* Mount only the active audio engine: local <audio> (~40-70MB) or YouTube iframe */}
+      {currentTrack?.source === 'local' ? (
         <LocalAudioPlayer
           currentTrack={currentTrack}
           isPlaying={isPlaying}
@@ -457,7 +315,6 @@ export default function App() {
           onTimeUpdate={handleTimeUpdate}
           seekTime={seekTime}
           onSeekHandled={() => setSeekTime(null)}
-          onCacheMiss={handleCacheMiss}
         />
       ) : (
         <YouTubePlayer

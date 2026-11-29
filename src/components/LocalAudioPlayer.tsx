@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { LofiTrack, LoopMode } from '../types/lofi';
-import { getAudioBlob, getAudioCacheKey } from '../services/localAudioCache';
+import { getAudioBlob } from '../services/localAudioCache';
 import { getSavedProgress, saveProgress, clearProgress } from '../services/youtube';
 
 interface LocalAudioPlayerProps {
@@ -14,7 +14,6 @@ interface LocalAudioPlayerProps {
   onTimeUpdate: (currentTime: number, duration: number) => void;
   seekTime: number | null;
   onSeekHandled: () => void;
-  onCacheMiss?: (trackId: string) => void;
 }
 
 export const LocalAudioPlayer: React.FC<LocalAudioPlayerProps> = ({
@@ -28,7 +27,6 @@ export const LocalAudioPlayer: React.FC<LocalAudioPlayerProps> = ({
   onTimeUpdate,
   seekTime,
   onSeekHandled,
-  onCacheMiss,
 }) => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [objectUrl, setObjectUrl] = useState<string | null>(null);
@@ -55,7 +53,7 @@ export const LocalAudioPlayer: React.FC<LocalAudioPlayerProps> = ({
 
   // Load cached Blob from IndexedDB for the active track only
   useEffect(() => {
-    if (!currentTrack || (currentTrack.source !== 'local' && !currentTrack.cached)) {
+    if (!currentTrack || currentTrack.source !== 'local') {
       setObjectUrl(null);
       return;
     }
@@ -64,22 +62,14 @@ export const LocalAudioPlayer: React.FC<LocalAudioPlayerProps> = ({
     let createdUrl: string | null = null;
     lastSecondRef.current = -1;
 
-    getAudioBlob(getAudioCacheKey(currentTrack))
+    getAudioBlob(currentTrack.id)
       .then((blob) => {
-        if (cancelled) return;
-        if (!blob) {
-          setObjectUrl(null);
-          onCacheMiss?.(currentTrack.id);
-          return;
-        }
+        if (cancelled || !blob) return;
         createdUrl = URL.createObjectURL(blob);
         setObjectUrl(createdUrl);
       })
       .catch(() => {
-        if (!cancelled) {
-          setObjectUrl(null);
-          onCacheMiss?.(currentTrack.id);
-        }
+        if (!cancelled) setObjectUrl(null);
       });
 
     return () => {
@@ -88,7 +78,7 @@ export const LocalAudioPlayer: React.FC<LocalAudioPlayerProps> = ({
         URL.revokeObjectURL(createdUrl);
       }
     };
-  }, [currentTrack?.id, currentTrack?.source, currentTrack?.cached, currentTrack?.youtubeId, onCacheMiss]);
+  }, [currentTrack?.id, currentTrack?.source]);
 
   // Sync play/pause & resume position once audio URL is ready
   useEffect(() => {

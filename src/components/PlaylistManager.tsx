@@ -373,6 +373,7 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
             return (
               <div
                 key={track.id}
+                style={{ contentVisibility: 'auto', containIntrinsicSize: '56px' }}
                 className={`group flex items-center gap-2.5 p-2 rounded-xl border transition-colors ${
                   isCurrent
                     ? 'bg-white/15 border-white/35'

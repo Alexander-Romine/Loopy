@@ -10,7 +10,7 @@ interface TurntableProps {
   onToggleMute: () => void;
 }
 
-export const Turntable: React.FC<TurntableProps> = ({
+export const Turntable: React.FC<TurntableProps> = React.memo(({
   currentTrack,
   isPlaying,
   isMuted,
@@ -133,4 +133,4 @@ export const Turntable: React.FC<TurntableProps> = ({
       </div>
     </section>
   );
-};
+});

@@ -139,7 +139,11 @@ export const LocalAudioPlayer: React.FC<LocalAudioPlayerProps> = ({
       src={objectUrl}
       preload="metadata"
       onPlay={() => onPlayStateChangeRef.current(true)}
-      onPause={() => onPlayStateChangeRef.current(false)}
+      onPause={(e) => {
+        onPlayStateChangeRef.current(false);
+        const curr = Math.floor(e.currentTarget.currentTime || 0);
+        if (curr > 2) saveProgress(currentTrack.id, curr);
+      }}
       onTimeUpdate={(e) => {
         const audio = e.currentTarget;
         const curr = audio.currentTime || 0;

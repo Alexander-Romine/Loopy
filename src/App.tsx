@@ -3,14 +3,19 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef, lazy, Suspense } from 'react';
 import { LofiTrack, LoopMode } from './types/lofi';
 import { Turntable } from './components/Turntable';
-import { YouTubePlayer } from './components/YouTubePlayer';
-import { LocalAudioPlayer } from './components/LocalAudioPlayer';
 import { PlaylistManager } from './components/PlaylistManager';
 import { deleteAudioBlob } from './services/localAudioCache';
 import { clearProgress } from './services/youtube';
+
+const YouTubePlayer = lazy(() =>
+  import('./components/YouTubePlayer').then((m) => ({ default: m.YouTubePlayer }))
+);
+const LocalAudioPlayer = lazy(() =>
+  import('./components/LocalAudioPlayer').then((m) => ({ default: m.LocalAudioPlayer }))
+);
 
 export default function App() {
   const [tracks, setTracks] = useState<LofiTrack[]>(() => {
@@ -152,6 +157,14 @@ export default function App() {
     setLoopMode((prev) => (prev === 'single' ? 'all' : 'single'));
   }, []);
 
+  const handleTogglePlay = useCallback(() => {
+    setIsPlaying((prev) => !prev);
+  }, []);
+
+  const handleToggleMute = useCallback(() => {
+    setIsMuted((prev) => !prev);
+  }, []);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement;
@@ -197,6 +210,8 @@ export default function App() {
     if (target?.source === 'local') {
       deleteAudioBlob(id).catch(() => {});
       clearProgress(id);
+    } else if (target?.youtubeId) {
+      clearProgress(target.youtubeId);
     }
     setTracks((prev) => {
       const idx = prev.findIndex((t) => t.id === id);
@@ -254,8 +269,8 @@ export default function App() {
                   currentTrack={currentTrack}
                   isPlaying={isPlaying}
                   isMuted={isMuted}
-                  onTogglePlay={() => setIsPlaying((prev) => !prev)}
-                  onToggleMute={() => setIsMuted((prev) => !prev)}
+                  onTogglePlay={handleTogglePlay}
+                  onToggleMute={handleToggleMute}
                 />
               </div>
 
@@ -286,33 +301,35 @@ export default function App() {
       )}
 
       {/* Mount only the active audio engine: local <audio> (~40-70MB) or YouTube iframe */}
-      {currentTrack?.source === 'local' ? (
-        <LocalAudioPlayer
-          currentTrack={currentTrack}
-          isPlaying={isPlaying}
-          loopMode={loopMode}
-          volume={volume}
-          isMuted={isMuted}
-          onTrackEnded={handleTrackEnded}
-          onPlayStateChange={setIsPlaying}
-          onTimeUpdate={handleTimeUpdate}
-          seekTime={seekTime}
-          onSeekHandled={() => setSeekTime(null)}
-        />
-      ) : (
-        <YouTubePlayer
-          currentTrack={currentTrack}
-          isPlaying={isPlaying}
-          loopMode={loopMode}
-          volume={volume}
-          isMuted={isMuted}
-          onTrackEnded={handleTrackEnded}
-          onPlayStateChange={setIsPlaying}
-          onTimeUpdate={handleTimeUpdate}
-          seekTime={seekTime}
-          onSeekHandled={() => setSeekTime(null)}
-        />
-      )}
+      <Suspense fallback={null}>
+        {currentTrack?.source === 'local' ? (
+          <LocalAudioPlayer
+            currentTrack={currentTrack}
+            isPlaying={isPlaying}
+            loopMode={loopMode}
+            volume={volume}
+            isMuted={isMuted}
+            onTrackEnded={handleTrackEnded}
+            onPlayStateChange={setIsPlaying}
+            onTimeUpdate={handleTimeUpdate}
+            seekTime={seekTime}
+            onSeekHandled={() => setSeekTime(null)}
+          />
+        ) : (
+          <YouTubePlayer
+            currentTrack={currentTrack}
+            isPlaying={isPlaying}
+            loopMode={loopMode}
+            volume={volume}
+            isMuted={isMuted}
+            onTrackEnded={handleTrackEnded}
+            onPlayStateChange={setIsPlaying}
+            onTimeUpdate={handleTimeUpdate}
+            seekTime={seekTime}
+            onSeekHandled={() => setSeekTime(null)}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }

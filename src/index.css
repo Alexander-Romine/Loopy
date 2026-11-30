@@ -26,19 +26,6 @@ body {
   color: #f3ece0;
 }
 
-@keyframes spin-vinyl {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-vinyl {
-  animation: spin-vinyl 3s linear infinite;
-}
-
 .walnut-grain {
   background-color: #4a2c1a;
   background-image: url('/walnut-wood.jpg');

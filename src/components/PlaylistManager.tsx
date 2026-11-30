@@ -180,14 +180,7 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
         isDragging ? 'border-white/60' : 'border-white/20'
       }`}
     >
-      {/* 1. Station Header */}
-      <div className="flex items-center justify-between border-b border-white/15 pb-3 mb-4">
-        <h1 className="font-[var(--font-display)] text-lg font-extrabold tracking-tight text-white leading-none">
-          LOOPY
-        </h1>
-      </div>
-
-      {/* 2. Now Playing & Frosted Transport */}
+      {/* 1. Now Playing & Frosted Transport */}
       <div className="rounded-xl bg-white/[0.08] border border-white/15 p-3.5 mb-4 space-y-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)]">
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-[var(--font-display)] text-sm font-bold text-white truncate min-w-0">

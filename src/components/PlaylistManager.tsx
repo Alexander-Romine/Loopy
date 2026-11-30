@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { LofiTrack, LoopMode, ThemeId } from '../types/lofi';
+import { LofiTrack, LoopMode } from '../types/lofi';
 import { extractYouTubeId, getYouTubeThumbnail } from '../services/youtube';
 import { saveAudioBlob } from '../services/localAudioCache';
 import {
@@ -20,43 +20,6 @@ import {
   Upload,
 } from 'lucide-react';
 
-export const THEME_OPTIONS: {
-  id: ThemeId;
-  label: string;
-  bgGradient: string;
-  accent: string;
-  panelBg: string;
-  swatch: string;
-}[] = [
-  {
-    id: 'cafe',
-    label: 'Warm Espresso',
-    bgGradient:
-      'radial-gradient(ellipse 80% 65% at 18% 20%, rgba(200, 90, 50, 0.22) 0%, transparent 65%), radial-gradient(ellipse 70% 60% at 85% 82%, rgba(232, 168, 108, 0.11) 0%, transparent 60%), linear-gradient(160deg, #17100b 0%, #0f0a07 55%, #140d09 100%)',
-    accent: '#e86b3a',
-    panelBg: 'rgba(22, 16, 12, 0.78)',
-    swatch: '#c85a32',
-  },
-  {
-    id: 'galaxy',
-    label: 'Midnight Indigo',
-    bgGradient:
-      'radial-gradient(ellipse 80% 65% at 20% 18%, rgba(91, 141, 239, 0.20) 0%, transparent 65%), radial-gradient(ellipse 70% 60% at 82% 84%, rgba(124, 92, 214, 0.12) 0%, transparent 60%), linear-gradient(160deg, #0b101d 0%, #070a12 55%, #0c0e1a 100%)',
-    accent: '#5b8def',
-    panelBg: 'rgba(10, 14, 24, 0.78)',
-    swatch: '#5b8def',
-  },
-  {
-    id: 'jungle',
-    label: 'Forest Moss',
-    bgGradient:
-      'radial-gradient(ellipse 80% 65% at 18% 20%, rgba(61, 163, 104, 0.20) 0%, transparent 65%), radial-gradient(ellipse 70% 60% at 84% 82%, rgba(110, 178, 130, 0.10) 0%, transparent 60%), linear-gradient(160deg, #0b1610 0%, #070f0a 55%, #0a140e 100%)',
-    accent: '#3da368',
-    panelBg: 'rgba(11, 22, 15, 0.78)',
-    swatch: '#3da368',
-  },
-];
-
 interface ConsolePanelProps {
   tracks: LofiTrack[];
   currentTrack: LofiTrack | null;
@@ -64,9 +27,7 @@ interface ConsolePanelProps {
   loopMode: LoopMode;
   volume: number;
   isMuted: boolean;
-  theme: ThemeId;
   timeSubscribe: (cb: (current: number, duration: number) => void) => () => void;
-  onChangeTheme: (theme: ThemeId) => void;
   onTogglePlay: () => void;
   onPrevTrack: () => void;
   onNextTrack: () => void;
@@ -93,9 +54,7 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
   loopMode,
   volume,
   isMuted,
-  theme,
   timeSubscribe,
-  onChangeTheme,
   onTogglePlay,
   onPrevTrack,
   onNextTrack,
@@ -117,7 +76,6 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
   const durationRef = useRef<number>(0);
 
   const hasTrack = Boolean(currentTrack && (currentTrack.youtubeId || currentTrack.source === 'local'));
-  const activeTheme = THEME_OPTIONS.find((t) => t.id === theme) || THEME_OPTIONS[0];
 
   // Direct DOM updates for timecode & progress bar (zero React re-renders during playback)
   useEffect(() => {
@@ -207,7 +165,7 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
   return (
     <aside
       aria-label="Listening Station Console"
-      style={{ backgroundColor: activeTheme.panelBg }}
+      style={{ backgroundColor: 'rgba(22, 16, 12, 0.85)' }}
       onDragOver={(e) => {
         e.preventDefault();
         if (!isDragging) setIsDragging(true);
@@ -222,32 +180,11 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
         isDragging ? 'border-white/60' : 'border-white/20'
       }`}
     >
-      {/* 1. Station Header + 3 Discrete Theme Dots */}
+      {/* 1. Station Header */}
       <div className="flex items-center justify-between border-b border-white/15 pb-3 mb-4">
         <h1 className="font-[var(--font-display)] text-lg font-extrabold tracking-tight text-white leading-none">
           LOOPY
         </h1>
-        <div className="flex items-center gap-2" role="group" aria-label="Room themes">
-          {THEME_OPTIONS.map((opt) => {
-            const selected = opt.id === theme;
-            return (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => onChangeTheme(opt.id)}
-                title={opt.label}
-                aria-label={opt.label}
-                aria-pressed={selected}
-                style={{ backgroundColor: opt.swatch }}
-                className={`w-3 h-3 rounded-full transition-opacity ${
-                  selected
-                    ? 'ring-1 ring-white/85 ring-offset-2 ring-offset-[#1a120d] opacity-100'
-                    : 'opacity-55 hover:opacity-90'
-                }`}
-              />
-            );
-          })}
-        </div>
       </div>
 
       {/* 2. Now Playing & Frosted Transport */}
@@ -279,7 +216,7 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
           <div
             ref={progressFillRef}
             className="h-full rounded-full relative"
-            style={{ width: '0%', backgroundColor: activeTheme.accent }}
+            style={{ width: '0%', backgroundColor: '#e86b3a' }}
           >
             {hasTrack && (
               <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow" />
@@ -305,7 +242,7 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
               type="button"
               onClick={onTogglePlay}
               disabled={!hasTrack}
-              style={{ backgroundColor: activeTheme.accent }}
+              style={{ backgroundColor: '#e86b3a' }}
               className="p-2 rounded-lg hover:brightness-110 disabled:opacity-35 disabled:pointer-events-none text-white flex items-center justify-center transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]"
               title={isPlaying ? 'Pause' : 'Play'}
               aria-label={isPlaying ? 'Pause' : 'Play'}
@@ -370,7 +307,7 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
               value={isMuted ? 0 : volume}
               onChange={(e) => onVolumeChange(Number(e.target.value))}
               aria-label="Volume"
-              style={{ accentColor: activeTheme.accent }}
+              style={{ accentColor: '#e86b3a' }}
               className="w-20 h-1.5 bg-white/20 rounded-full appearance-none cursor-pointer"
             />
           </div>

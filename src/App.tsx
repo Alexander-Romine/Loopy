@@ -4,11 +4,11 @@
  */
 
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { LofiTrack, LoopMode, ThemeId } from './types/lofi';
+import { LofiTrack, LoopMode } from './types/lofi';
 import { Turntable } from './components/Turntable';
 import { YouTubePlayer } from './components/YouTubePlayer';
 import { LocalAudioPlayer } from './components/LocalAudioPlayer';
-import { PlaylistManager, THEME_OPTIONS } from './components/PlaylistManager';
+import { PlaylistManager } from './components/PlaylistManager';
 import { deleteAudioBlob } from './services/localAudioCache';
 import { clearProgress } from './services/youtube';
 
@@ -55,18 +55,6 @@ export default function App() {
     return 'single';
   });
 
-  const [theme, setTheme] = useState<ThemeId>(() => {
-    try {
-      const saved = localStorage.getItem('loopy_theme');
-      if (saved === 'cafe' || saved === 'galaxy' || saved === 'jungle') {
-        return saved;
-      }
-    } catch {
-      // fallback
-    }
-    return 'cafe';
-  });
-
   const [volume, setVolume] = useState(85);
   const [isMuted, setIsMuted] = useState(false);
   const [seekTime, setSeekTime] = useState<number | null>(null);
@@ -92,14 +80,6 @@ export default function App() {
     durationRef.current = dur;
     timeListenersRef.current.forEach((cb) => cb(curr, dur));
   }, []);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('loopy_theme', theme);
-    } catch {
-      // ignore
-    }
-  }, [theme]);
 
   useEffect(() => {
     try {
@@ -238,17 +218,20 @@ export default function App() {
     }
   };
 
-  const activeTheme = THEME_OPTIONS.find((t) => t.id === theme) || THEME_OPTIONS[0];
-
   return (
-    <div className="relative min-h-screen text-[#f3ece0] flex flex-col justify-between font-sans overflow-x-hidden bg-[#140e0a]">
+    <div className="relative min-h-screen text-[#f3ece0] flex flex-col justify-between font-sans overflow-x-hidden bg-[#120e0b]">
       {/* Unmount all visual DOM & decoded images when tab is hidden to minimize background RAM */}
       {!isTabHidden && (
         <>
           <div
-            className="fixed inset-0 pointer-events-none z-0 transition-colors duration-500"
+            className="fixed inset-0 pointer-events-none z-0"
             aria-hidden="true"
-            style={{ background: activeTheme.bgGradient }}
+            style={{
+              backgroundColor: '#120e0b',
+              backgroundImage:
+                'radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px)',
+              backgroundSize: '24px 24px',
+            }}
           />
 
           <main className="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-10">
@@ -271,9 +254,7 @@ export default function App() {
                   loopMode={loopMode}
                   volume={volume}
                   isMuted={isMuted}
-                  theme={theme}
                   timeSubscribe={timeSubscribe}
-                  onChangeTheme={setTheme}
                   onTogglePlay={() => setIsPlaying((prev) => !prev)}
                   onPrevTrack={handlePrevTrack}
                   onNextTrack={handleNextTrack}

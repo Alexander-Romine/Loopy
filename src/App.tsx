@@ -224,15 +224,28 @@ export default function App() {
       {!isTabHidden && (
         <>
           <div
-            className="fixed inset-0 pointer-events-none z-0"
+            className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
             aria-hidden="true"
             style={{
               backgroundColor: '#120e0b',
               backgroundImage:
-                'radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px)',
+                'radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px)',
               backgroundSize: '24px 24px',
             }}
-          />
+          >
+            {/* Subtle concentric vinyl/acoustic rings */}
+            <div className="absolute -left-32 top-1/2 -translate-y-1/2 w-[680px] h-[680px] rounded-full border border-white/[0.035]" />
+            <div className="absolute -left-16 top-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full border border-white/[0.03]" />
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 w-[360px] h-[360px] rounded-full border border-[#e86b3a]/[0.06]" />
+
+            {/* Minimalist studio corner registration marks */}
+            <div className="hidden sm:block absolute inset-6 border border-white/[0.04] rounded-2xl">
+              <span className="absolute -top-px -left-px w-4 h-4 border-t border-l border-[#e86b3a]/40 rounded-tl-2xl" />
+              <span className="absolute -top-px -right-px w-4 h-4 border-t border-r border-[#e86b3a]/40 rounded-tr-2xl" />
+              <span className="absolute -bottom-px -left-px w-4 h-4 border-b border-l border-[#e86b3a]/40 rounded-bl-2xl" />
+              <span className="absolute -bottom-px -right-px w-4 h-4 border-b border-r border-[#e86b3a]/40 rounded-br-2xl" />
+            </div>
+          </div>
 
           <main className="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-10">
             <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">

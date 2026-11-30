@@ -245,22 +245,11 @@ export default function App() {
       {/* Unmount all visual DOM & decoded images when tab is hidden to minimize background RAM */}
       {!isTabHidden && (
         <>
-          <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-            <img
-              key={activeTheme.bg}
-              src={activeTheme.bg}
-              alt=""
-              decoding="async"
-              className="w-full h-full object-cover object-center"
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  'linear-gradient(120deg, rgba(16, 12, 9, 0.35) 0%, rgba(16, 12, 9, 0.55) 100%)',
-              }}
-            />
-          </div>
+          <div
+            className="fixed inset-0 pointer-events-none z-0 transition-colors duration-500"
+            aria-hidden="true"
+            style={{ background: activeTheme.bgGradient }}
+          />
 
           <main className="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-10">
             <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">

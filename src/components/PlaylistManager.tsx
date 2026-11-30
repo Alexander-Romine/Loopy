@@ -23,33 +23,36 @@ import {
 export const THEME_OPTIONS: {
   id: ThemeId;
   label: string;
-  bg: string;
+  bgGradient: string;
   accent: string;
   panelBg: string;
   swatch: string;
 }[] = [
   {
     id: 'cafe',
-    label: 'Sunlit Cafe',
-    bg: '/coffee-shop-bg.jpg',
+    label: 'Warm Espresso',
+    bgGradient:
+      'radial-gradient(ellipse 80% 65% at 18% 20%, rgba(200, 90, 50, 0.22) 0%, transparent 65%), radial-gradient(ellipse 70% 60% at 85% 82%, rgba(232, 168, 108, 0.11) 0%, transparent 60%), linear-gradient(160deg, #17100b 0%, #0f0a07 55%, #140d09 100%)',
     accent: '#e86b3a',
-    panelBg: 'rgba(22, 16, 12, 0.82)',
+    panelBg: 'rgba(22, 16, 12, 0.78)',
     swatch: '#c85a32',
   },
   {
     id: 'galaxy',
-    label: 'Night Sky',
-    bg: '/space-galaxy-bg.jpg',
+    label: 'Midnight Indigo',
+    bgGradient:
+      'radial-gradient(ellipse 80% 65% at 20% 18%, rgba(91, 141, 239, 0.20) 0%, transparent 65%), radial-gradient(ellipse 70% 60% at 82% 84%, rgba(124, 92, 214, 0.12) 0%, transparent 60%), linear-gradient(160deg, #0b101d 0%, #070a12 55%, #0c0e1a 100%)',
     accent: '#5b8def',
-    panelBg: 'rgba(10, 14, 24, 0.80)',
+    panelBg: 'rgba(10, 14, 24, 0.78)',
     swatch: '#5b8def',
   },
   {
     id: 'jungle',
-    label: 'Lush Jungle',
-    bg: '/jungle-bg.jpg',
+    label: 'Forest Moss',
+    bgGradient:
+      'radial-gradient(ellipse 80% 65% at 18% 20%, rgba(61, 163, 104, 0.20) 0%, transparent 65%), radial-gradient(ellipse 70% 60% at 84% 82%, rgba(110, 178, 130, 0.10) 0%, transparent 60%), linear-gradient(160deg, #0b1610 0%, #070f0a 55%, #0a140e 100%)',
     accent: '#3da368',
-    panelBg: 'rgba(11, 22, 15, 0.80)',
+    panelBg: 'rgba(11, 22, 15, 0.78)',
     swatch: '#3da368',
   },
 ];

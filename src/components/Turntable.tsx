@@ -77,29 +77,36 @@ export const Turntable: React.FC<TurntableProps> = ({
             </div>
           </button>
 
-          {/* Minimalist Static Tonearm */}
+          {/* Minimalist Tonearm */}
           <div
             aria-hidden="true"
-            className="absolute right-3 sm:right-4 top-4 w-11 h-60 sm:h-64 pointer-events-none origin-[24px_20px] transition-transform duration-300 ease-out"
-            style={{
-              transform: active ? 'rotate(18deg)' : 'rotate(-4deg)',
-            }}
+            className="absolute right-3 sm:right-4 top-4 w-11 h-60 pointer-events-none"
           >
             <svg viewBox="0 0 44 240" className="w-full h-full overflow-visible">
+              {/* Stationary Circular Pivot Base */}
               <circle cx="24" cy="20" r="11" fill="#181614" stroke="#3c3834" strokeWidth="1.5" />
-              <circle cx="24" cy="20" r="3.5" fill="#736d66" />
-              <line
-                x1="24"
-                y1="24"
-                x2="24"
-                y2="192"
-                stroke="#c7c1b7"
-                strokeWidth="3"
-                strokeLinecap="round"
-              />
-              <g transform="translate(20, 188) rotate(18)">
-                <rect x="0" y="0" width="7.5" height="20" rx="1.5" fill="#1b1917" stroke="#57524c" strokeWidth="1" />
-                <circle cx="3.75" cy="16.5" r="1.3" fill={active ? '#e86b3a' : '#6e6860'} />
+              {/* Rotating Arm Assembly pivoted at exact circle center (24, 20) */}
+              <g
+                style={{
+                  transform: active ? 'rotate(18deg)' : 'rotate(-4deg)',
+                  transformOrigin: '24px 20px',
+                  transition: 'transform 300ms ease-out',
+                }}
+              >
+                <line
+                  x1="24"
+                  y1="20"
+                  x2="24"
+                  y2="192"
+                  stroke="#c7c1b7"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+                <circle cx="24" cy="20" r="3.5" fill="#736d66" />
+                <g transform="translate(20, 188) rotate(18)">
+                  <rect x="0" y="0" width="7.5" height="20" rx="1.5" fill="#1b1917" stroke="#57524c" strokeWidth="1" />
+                  <circle cx="3.75" cy="16.5" r="1.3" fill={active ? '#e86b3a' : '#6e6860'} />
+                </g>
               </g>
             </svg>
           </div>

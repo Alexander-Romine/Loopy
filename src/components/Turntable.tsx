@@ -105,7 +105,7 @@ export const Turntable: React.FC<TurntableProps> = React.memo(({
                 <circle cx="24" cy="20" r="3.5" fill="#736d66" />
                 <g transform="translate(20, 188) rotate(18)">
                   <rect x="0" y="0" width="7.5" height="20" rx="1.5" fill="#1b1917" stroke="#57524c" strokeWidth="1" />
-                  <circle cx="3.75" cy="16.5" r="1.3" fill={active ? '#e86b3a' : '#6e6860'} />
+                  <circle cx="3.75" cy="16.5" r="1.3" fill={active ? '#a855f7' : '#6e6860'} />
                 </g>
               </g>
             </svg>
@@ -125,7 +125,7 @@ export const Turntable: React.FC<TurntableProps> = React.memo(({
           >
             <span
               className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                isMuted ? 'bg-[#e86b3a]' : 'bg-[#b8b1a7]'
+                isMuted ? 'bg-[#a855f7]' : 'bg-[#b8b1a7]'
               }`}
             />
           </button>

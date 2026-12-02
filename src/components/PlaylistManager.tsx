@@ -165,7 +165,7 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
   return (
     <aside
       aria-label="Listening Station Console"
-      style={{ backgroundColor: 'rgba(22, 16, 12, 0.85)' }}
+      style={{ backgroundColor: 'rgba(24, 15, 40, 0.85)' }}
       onDragOver={(e) => {
         e.preventDefault();
         if (!isDragging) setIsDragging(true);
@@ -209,7 +209,7 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
           <div
             ref={progressFillRef}
             className="h-full rounded-full relative"
-            style={{ width: '0%', backgroundColor: '#e86b3a' }}
+            style={{ width: '0%', backgroundColor: '#a855f7' }}
           >
             {hasTrack && (
               <div className="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full shadow" />
@@ -235,7 +235,7 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
               type="button"
               onClick={onTogglePlay}
               disabled={!hasTrack}
-              style={{ backgroundColor: '#e86b3a' }}
+              style={{ backgroundColor: '#a855f7' }}
               className="p-2 rounded-lg hover:brightness-110 disabled:opacity-35 disabled:pointer-events-none text-white flex items-center justify-center transition-all shadow-[inset_0_1px_0_rgba(255,255,255,0.3)]"
               title={isPlaying ? 'Pause' : 'Play'}
               aria-label={isPlaying ? 'Pause' : 'Play'}
@@ -300,7 +300,7 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
               value={isMuted ? 0 : volume}
               onChange={(e) => onVolumeChange(Number(e.target.value))}
               aria-label="Volume"
-              style={{ accentColor: '#e86b3a' }}
+              style={{ accentColor: '#a855f7' }}
               className="w-20 h-1.5 bg-white/20 rounded-full appearance-none cursor-pointer"
             />
           </div>

@@ -244,35 +244,19 @@ export default function App() {
             style={{
               backgroundColor: '#120b1e',
               backgroundImage:
-                'radial-gradient(rgba(216, 180, 254, 0.06) 1px, transparent 1px)',
-              backgroundSize: '22px 22px',
+                'linear-gradient(to bottom, transparent 31px, rgba(216, 180, 254, 0.07) 32px)',
+              backgroundSize: '100% 32px',
             }}
           >
-            {/* Subtle drafting crosshairs */}
-            <div className="absolute inset-x-0 top-1/2 h-px bg-purple-200/[0.04]" />
-            <div className="hidden lg:block absolute inset-y-0 left-[54%] w-px bg-purple-200/[0.04]" />
+            {/* Notebook vertical margin line */}
+            <div className="absolute inset-y-0 left-10 sm:left-20 w-px bg-[#a855f7]/20" />
 
-            {/* Left concentric vinyl / acoustic rings */}
-            <div className="absolute -left-36 top-1/2 -translate-y-1/2 w-[720px] h-[720px] rounded-full border border-purple-200/[0.045]" />
-            <div className="absolute -left-20 top-1/2 -translate-y-1/2 w-[560px] h-[560px] rounded-full border border-dashed border-purple-200/[0.05]" />
-            <div className="absolute -left-4 top-1/2 -translate-y-1/2 w-[400px] h-[400px] rounded-full border border-[#a855f7]/[0.12]" />
-
-            {/* Right subtle counter-arcs */}
-            <div className="hidden md:block absolute -right-28 -bottom-28 w-[420px] h-[420px] rounded-full border border-purple-200/[0.04]" />
-            <div className="hidden md:block absolute -right-14 -bottom-14 w-[280px] h-[280px] rounded-full border border-dashed border-[#a855f7]/[0.10]" />
-
-            {/* Minimalist studio hairline frame & corner registration marks */}
-            <div className="hidden sm:block absolute inset-5 border border-purple-200/[0.055] rounded-2xl">
+            {/* Minimalist corner registration marks */}
+            <div className="hidden sm:block absolute inset-5 border border-purple-200/[0.045] rounded-2xl">
               <span className="absolute -top-px -left-px w-5 h-5 border-t-2 border-l-2 border-[#a855f7]/55 rounded-tl-2xl" />
               <span className="absolute -top-px -right-px w-5 h-5 border-t-2 border-r-2 border-[#a855f7]/55 rounded-tr-2xl" />
               <span className="absolute -bottom-px -left-px w-5 h-5 border-b-2 border-l-2 border-[#a855f7]/55 rounded-bl-2xl" />
               <span className="absolute -bottom-px -right-px w-5 h-5 border-b-2 border-r-2 border-[#a855f7]/55 rounded-br-2xl" />
-              <span className="absolute top-3 left-6 font-mono text-[9px] tracking-[0.26em] text-purple-200/25 uppercase">
-                33⅓ RPM · STEREO
-              </span>
-              <span className="absolute bottom-3 right-6 font-mono text-[9px] tracking-[0.26em] text-purple-200/25 uppercase">
-                ANALOG DECK
-              </span>
             </div>
           </div>
 

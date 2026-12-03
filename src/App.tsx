@@ -239,16 +239,9 @@ export default function App() {
       {!isTabHidden && (
         <>
           <div
-            className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#120b1e]"
+            className="fixed inset-0 pointer-events-none z-0 bg-[#120b1e]"
             aria-hidden="true"
-            style={{
-              backgroundImage:
-                'repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(216, 180, 254, 0.07) 31px, rgba(216, 180, 254, 0.07) 32px)',
-            }}
-          >
-            {/* Notebook vertical margin line */}
-            <div className="absolute inset-y-0 left-10 sm:left-20 w-px bg-[#a855f7]/20" />
-          </div>
+          />
 
           <main className="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-10">
             <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">

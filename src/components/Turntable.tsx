@@ -121,14 +121,14 @@ export const Turntable: React.FC<TurntableProps> = React.memo(({
 
         {/* Minimal Bottom Strip */}
         <div className="mt-2.5 flex items-center justify-between gap-3 px-1">
-          <div className="cane-grille flex-1 h-4 rounded-sm border border-[#0b0a09]" />
+          <div className="cane-grille flex-1 h-4 rounded-sm border border-white/15" />
           <button
             type="button"
             onClick={onToggleMute}
             title={isMuted ? 'Unmute' : 'Mute'}
             aria-label={isMuted ? 'Unmute' : 'Mute'}
             aria-pressed={isMuted}
-            className="w-5 h-5 rounded-full bg-[#2a2724] border border-[#0c0b0a] flex items-center justify-center shrink-0 cursor-pointer hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c85a32]"
+            className="w-5 h-5 rounded-full bg-[#241938] border border-white/25 flex items-center justify-center shrink-0 cursor-pointer hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7]"
           >
             <span
               className={`w-1.5 h-1.5 rounded-full transition-colors ${

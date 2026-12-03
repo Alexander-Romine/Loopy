@@ -28,9 +28,9 @@ export const Turntable: React.FC<TurntableProps> = React.memo(({
       className="relative flex flex-col items-center justify-center w-full h-full py-2 select-none"
     >
       {/* Anodized Dark-Violet Plinth */}
-      <div className="relative w-[min(560px,94vw)] lg:h-[544px] rounded-xl walnut-grain border border-white/20 p-4 sm:p-5 shadow-md flex flex-col justify-between">
+      <div className="relative w-[min(560px,94vw)] lg:h-[544px] rounded-xl walnut-grain border border-white/10 p-4 sm:p-5 shadow-md flex flex-col justify-between">
         {/* Matte Very Dark Purple Top Plate */}
-        <div className="relative flex-1 rounded-lg bg-[#140d21] border border-white/10 p-4 sm:p-5 flex items-center justify-center">
+        <div className="relative flex-1 rounded-lg bg-[#140d21] border border-white/[0.06] p-4 sm:p-5 flex items-center justify-center">
           {/* Static Minimalist Vinyl Platter (zero GPU animation overhead) */}
           <button
             type="button"
@@ -121,14 +121,14 @@ export const Turntable: React.FC<TurntableProps> = React.memo(({
 
         {/* Minimal Bottom Strip */}
         <div className="mt-2.5 flex items-center justify-between gap-3 px-1">
-          <div className="cane-grille flex-1 h-4 rounded-sm border border-white/15" />
+          <div className="cane-grille flex-1 h-4 rounded-sm border border-white/[0.08]" />
           <button
             type="button"
             onClick={onToggleMute}
             title={isMuted ? 'Unmute' : 'Mute'}
             aria-label={isMuted ? 'Unmute' : 'Mute'}
             aria-pressed={isMuted}
-            className="w-5 h-5 rounded-full bg-[#241938] border border-white/25 flex items-center justify-center shrink-0 cursor-pointer hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7]"
+            className="w-5 h-5 rounded-full bg-[#241938] border border-white/15 flex items-center justify-center shrink-0 cursor-pointer hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7]"
           >
             <span
               className={`w-1.5 h-1.5 rounded-full transition-colors ${

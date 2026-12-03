@@ -27,10 +27,8 @@ body {
 }
 
 .walnut-grain {
-  background-color: #4a2c1a;
-  background-image: url('/walnut-wood.jpg');
-  background-size: cover;
-  background-position: center;
+  background-color: #1e1530;
+  background-image: linear-gradient(135deg, #261b3d 0%, #1a112b 50%, #231838 100%);
 }
 
 .cane-grille {

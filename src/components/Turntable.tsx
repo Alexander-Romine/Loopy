@@ -27,8 +27,8 @@ export const Turntable: React.FC<TurntableProps> = React.memo(({
       aria-label="Minimal Turntable"
       className="relative flex flex-col items-center justify-center w-full h-full py-2 select-none"
     >
-      {/* Minimal Walnut Plinth */}
-      <div className="relative w-[min(520px,92vw)] rounded-xl walnut-grain border border-[#3a2213] p-3.5 sm:p-4 shadow-md">
+      {/* Anodized Dark-Violet Plinth */}
+      <div className="relative w-[min(520px,92vw)] rounded-xl walnut-grain border border-[#3a2a58] p-3.5 sm:p-4 shadow-md">
         {/* Matte Very Dark Purple Top Plate */}
         <div className="relative rounded-lg bg-[#140d21] border border-[#281d3d] p-5 sm:p-7 flex items-center justify-center">
           {/* Static Minimalist Vinyl Platter (zero GPU animation overhead) */}

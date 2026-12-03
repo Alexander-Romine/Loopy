@@ -239,25 +239,15 @@ export default function App() {
       {!isTabHidden && (
         <>
           <div
-            className="fixed inset-0 pointer-events-none z-0 overflow-hidden"
+            className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#120b1e]"
             aria-hidden="true"
             style={{
-              backgroundColor: '#120b1e',
               backgroundImage:
-                'linear-gradient(to bottom, transparent 31px, rgba(216, 180, 254, 0.07) 32px)',
-              backgroundSize: '100% 32px',
+                'repeating-linear-gradient(to bottom, transparent 0px, transparent 31px, rgba(216, 180, 254, 0.07) 31px, rgba(216, 180, 254, 0.07) 32px)',
             }}
           >
             {/* Notebook vertical margin line */}
             <div className="absolute inset-y-0 left-10 sm:left-20 w-px bg-[#a855f7]/20" />
-
-            {/* Minimalist corner registration marks */}
-            <div className="hidden sm:block absolute inset-5 border border-purple-200/[0.045] rounded-2xl">
-              <span className="absolute -top-px -left-px w-5 h-5 border-t-2 border-l-2 border-[#a855f7]/55 rounded-tl-2xl" />
-              <span className="absolute -top-px -right-px w-5 h-5 border-t-2 border-r-2 border-[#a855f7]/55 rounded-tr-2xl" />
-              <span className="absolute -bottom-px -left-px w-5 h-5 border-b-2 border-l-2 border-[#a855f7]/55 rounded-bl-2xl" />
-              <span className="absolute -bottom-px -right-px w-5 h-5 border-b-2 border-r-2 border-[#a855f7]/55 rounded-br-2xl" />
-            </div>
           </div>
 
           <main className="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-10">

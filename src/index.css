@@ -34,10 +34,10 @@ body {
 }
 
 .cane-grille {
-  background-color: #161514;
+  background-color: #130c20;
   background-image:
-    radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
-    radial-gradient(rgba(0, 0, 0, 0.65) 1px, transparent 1px);
+    radial-gradient(rgba(216, 180, 254, 0.09) 1px, transparent 1px),
+    radial-gradient(rgba(8, 4, 16, 0.7) 1px, transparent 1px);
   background-size: 6px 6px;
   background-position: 0 0, 3px 3px;
 }

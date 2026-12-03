@@ -202,7 +202,7 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={0}
-          className={`relative w-full h-2 bg-black/30 border border-white/10 rounded-full ${
+          className={`relative w-full h-2 bg-[#0d0816]/30 border border-white/10 rounded-full ${
             hasTrack ? 'cursor-pointer' : 'opacity-45 cursor-not-allowed'
           }`}
         >
@@ -277,7 +277,7 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
             </button>
           </div>
 
-          <div className="flex items-center gap-2 bg-black/25 border border-white/15 rounded-lg px-2.5 py-1.5">
+          <div className="flex items-center gap-2 bg-[#0d0816]/25 border border-white/15 rounded-lg px-2.5 py-1.5">
             <button
               type="button"
               onClick={onToggleMute}
@@ -318,7 +318,7 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
               if (error) setError(null);
             }}
             placeholder="Paste YouTube link..."
-            className="flex-1 px-3 py-2 bg-black/25 border border-white/15 rounded-lg text-xs font-mono text-white placeholder-white/45 focus:outline-none focus:border-white/40 transition-colors"
+            className="flex-1 px-3 py-2 bg-[#0d0816]/25 border border-white/15 rounded-lg text-xs font-mono text-white placeholder-white/45 focus:outline-none focus:border-white/40 transition-colors"
           />
 
           <button
@@ -363,7 +363,7 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
       {/* 4. Track List */}
       <div className="space-y-2 overflow-y-auto flex-1 pr-1 max-h-[320px]">
         {tracks.length === 0 ? (
-          <div className="py-14 px-4 flex items-center justify-center bg-black/20 rounded-xl border border-dashed border-white/15">
+          <div className="py-14 px-4 flex items-center justify-center bg-[#0d0816]/20 rounded-xl border border-dashed border-white/15">
             <Disc3 className="w-6 h-6 text-white/35" />
           </div>
         ) : (
@@ -383,7 +383,7 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectTrack(track)}
-                  className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 cursor-pointer bg-black/40 border border-white/10 flex items-center justify-center"
+                  className="relative w-10 h-10 rounded-lg overflow-hidden shrink-0 cursor-pointer bg-[#0d0816]/40 border border-white/10 flex items-center justify-center"
                   aria-label={`Play ${track.title}`}
                 >
                   {track.source === 'local' || !track.youtubeId ? (

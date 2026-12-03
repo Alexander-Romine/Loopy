@@ -28,9 +28,9 @@ export const Turntable: React.FC<TurntableProps> = React.memo(({
       className="relative flex flex-col items-center justify-center w-full h-full py-2 select-none"
     >
       {/* Anodized Dark-Violet Plinth */}
-      <div className="relative w-[min(520px,92vw)] rounded-xl walnut-grain border border-[#3a2a58] p-3.5 sm:p-4 shadow-md">
+      <div className="relative w-[min(560px,94vw)] lg:min-h-[540px] rounded-xl walnut-grain border border-[#3a2a58] p-4 sm:p-5 shadow-md flex flex-col justify-between">
         {/* Matte Very Dark Purple Top Plate */}
-        <div className="relative rounded-lg bg-[#140d21] border border-[#281d3d] p-5 sm:p-7 flex items-center justify-center">
+        <div className="relative flex-1 rounded-lg bg-[#140d21] border border-[#281d3d] p-5 sm:p-6 flex items-center justify-center">
           {/* Static Minimalist Vinyl Platter (zero GPU animation overhead) */}
           <button
             type="button"
@@ -43,7 +43,7 @@ export const Turntable: React.FC<TurntableProps> = React.memo(({
                 ? 'Play record'
                 : 'No record loaded'
             }
-            className={`relative w-[min(390px,74vw)] h-[min(390px,74vw)] rounded-full border-[4px] border-[#2d2144] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] ${
+            className={`relative w-[min(430px,78vw)] aspect-square rounded-full border-[4px] border-[#2d2144] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] ${
               hasTrack ? 'cursor-pointer' : 'cursor-default'
             }`}
             style={{
@@ -56,8 +56,15 @@ export const Turntable: React.FC<TurntableProps> = React.memo(({
             <div className="absolute w-[62%] h-[62%] rounded-full border border-purple-200/[0.06] pointer-events-none" />
             <div className="absolute w-[43%] h-[43%] rounded-full border border-purple-200/[0.09] bg-[#0c0714]/75 pointer-events-none" />
 
-            {/* Center Record Label */}
-            <div className="relative w-[33%] h-[33%] rounded-full bg-[#e9e1d3] border-2 border-[#c8bca7] overflow-hidden flex items-center justify-center">
+            {/* Center Record Label (spins when playing, freezes angle on pause) */}
+            <div
+              className={`relative w-[33%] h-[33%] rounded-full bg-[#e9e1d3] border-2 border-[#c8bca7] overflow-hidden flex items-center justify-center ${
+                hasTrack ? 'animate-vinyl' : ''
+              }`}
+              style={{
+                animationPlayState: active ? 'running' : 'paused',
+              }}
+            >
               {hasTrack && currentTrack && currentTrack.youtubeId ? (
                 <img
                   src={getYouTubeThumbnail(currentTrack.youtubeId)}

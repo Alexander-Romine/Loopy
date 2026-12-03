@@ -28,9 +28,9 @@ export const Turntable: React.FC<TurntableProps> = React.memo(({
       className="relative flex flex-col items-center justify-center w-full h-full py-2 select-none"
     >
       {/* Anodized Dark-Violet Plinth */}
-      <div className="relative w-[min(560px,94vw)] lg:min-h-[540px] rounded-xl walnut-grain border border-[#3a2a58] p-4 sm:p-5 shadow-md flex flex-col justify-between">
+      <div className="relative w-[min(560px,94vw)] lg:h-[544px] rounded-xl walnut-grain border border-[#3a2a58] p-4 sm:p-5 shadow-md flex flex-col justify-between">
         {/* Matte Very Dark Purple Top Plate */}
-        <div className="relative flex-1 rounded-lg bg-[#140d21] border border-[#281d3d] p-5 sm:p-6 flex items-center justify-center">
+        <div className="relative flex-1 rounded-lg bg-[#140d21] border border-[#281d3d] p-4 sm:p-5 flex items-center justify-center">
           {/* Static Minimalist Vinyl Platter (zero GPU animation overhead) */}
           <button
             type="button"
@@ -43,7 +43,7 @@ export const Turntable: React.FC<TurntableProps> = React.memo(({
                 ? 'Play record'
                 : 'No record loaded'
             }
-            className={`relative w-[min(430px,78vw)] aspect-square rounded-full border-[4px] border-[#2d2144] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] ${
+            className={`relative w-[min(416px,76vw)] aspect-square rounded-full border-[4px] border-[#2d2144] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] ${
               hasTrack ? 'cursor-pointer' : 'cursor-default'
             }`}
             style={{

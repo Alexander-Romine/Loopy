@@ -176,7 +176,7 @@ export const PlaylistManager: React.FC<ConsolePanelProps> = ({
         setIsDragging(false);
         handleLocalFiles(e.dataTransfer.files);
       }}
-      className={`relative flex flex-col rounded-2xl border text-[#f7f2ea] p-5 sm:p-6 h-full min-h-[540px] shadow-lg transition-colors ${
+      className={`relative flex flex-col rounded-2xl border text-[#f7f2ea] p-5 sm:p-6 h-full min-h-[544px] lg:h-[544px] shadow-lg transition-colors ${
         isDragging ? 'border-white/60' : 'border-white/20'
       }`}
     >
